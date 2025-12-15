@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="colorLetterButtonPrimary">#4DD0E1</color>
+    
+    <!-- Primary Colors -->
+    <color name="hola_primary_blue">#3F51B5</color>
+    <color name="hola_primary_orange">#FF9800</color>
+    <color name="hola_primary_green">#4CAF50</color>
+    <color name="hola_primary_purple">#9C27B0</color>
+    
+    <!-- Background Colors -->
+    <color name="background_light">#F8F9FA</color>
+    <color name="background_card">#FFFFFF</color>
+    
+    <!-- Card Colors -->
+    <color name="card_arabic_letters">#E8F5E8</color>
+    <color name="card_arabic_words">#FFF3E0</color>
+    <color name="card_french_letters">#E3F2FD</color>
+    <color name="card_french_words">#FCE4EC</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_accent">#FF5722</color>
+    
+    <!-- Premium Gradient Colors -->
+    <color name="gradient_start_1">#667eea</color>
+    <color name="gradient_end_1">#764ba2</color>
+    <color name="gradient_start_2">#f093fb</color>
+    <color name="gradient_end_2">#f5576c</color>
+    <color name="gradient_start_3">#4facfe</color>
+    <color name="gradient_end_3">#00f2fe</color>
+    <color name="gradient_start_4">#a8edea</color>
+    <color name="gradient_end_4">#fed6e3</color>
+    
+    <!-- Shadow Colors -->
+    <color name="shadow_light">#10000000</color>
+    <color name="shadow_medium">#20000000</color>
+    <color name="shadow_dark">#30000000</color>
+    
+    <!-- Premium Text -->
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_gradient">#667eea</color>
+</resources>

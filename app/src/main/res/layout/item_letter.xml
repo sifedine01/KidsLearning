@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/letter_card_view"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/card_premium"
+    android:layout_margin="12dp"
+    android:padding="24dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:stateListAnimator="@animator/card_lift"
+    android:elevation="12dp">
+
+    <!-- Letter circle background -->
+    <LinearLayout
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_gravity="center"
+        android:background="@drawable/gradient_primary"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:id="@+id/letter_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="A"
+            android:textSize="56sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_white"
+            android:shadowColor="@color/shadow_medium"
+            android:shadowDx="3"
+            android:shadowDy="3"
+            android:shadowRadius="8" />
+    </LinearLayout>
+
+    <!-- Decorative elements -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <View
+            android:layout_width="30dp"
+            android:layout_height="3dp"
+            android:background="@drawable/gradient_primary"
+            android:layout_marginEnd="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✨"
+            android:textSize="16sp" />
+
+        <View
+            android:layout_width="30dp"
+            android:layout_height="3dp"
+            android:background="@drawable/gradient_primary"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+</LinearLayout>
