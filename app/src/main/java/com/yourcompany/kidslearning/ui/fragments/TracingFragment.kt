@@ -23,6 +23,7 @@ class TracingFragment : Fragment() {
 
     private lateinit var tracingCanvasView: TracingCanvasView
     private lateinit var viewModel: LearningViewModel
+    private lateinit var soundPlayer: SoundPlayer
     private var currentLetter: Letter? = null
 
     var onLetterCompleted: (() -> Unit)? = null
@@ -37,6 +38,7 @@ class TracingFragment : Fragment() {
 
         val factory = LearningViewModelFactory(jsonDataSource, progressDao)
         viewModel = ViewModelProvider(this, factory)[LearningViewModel::class.java]
+        soundPlayer = SoundPlayer(requireContext())
     }
 
     override fun onCreateView(
@@ -65,7 +67,7 @@ class TracingFragment : Fragment() {
                     }
                 }
 
-                context?.let { SoundPlayer.playSound(it, "success_sound") }
+                soundPlayer.playSound("success_sound")
                 onLetterCompleted?.invoke()
             }
         }
@@ -79,7 +81,12 @@ class TracingFragment : Fragment() {
 
     fun repeatSound() {
         currentLetter?.soundFileName?.let { fileName ->
-            context?.let { SoundPlayer.playSound(it, fileName) }
+            soundPlayer.playSound(fileName)
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        soundPlayer.release()
     }
 }

@@ -5,6 +5,8 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class Vocabulary(
+    val id: Int = 0,
     val word: String,
-    val imageFileName: String
+    val imageFileName: String,
+    val language: String = "french"
 ) : Parcelable

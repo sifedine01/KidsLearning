@@ -38,6 +38,13 @@ class LetterAdapter(private val clickListener: (Letter) -> Unit) :
         private val letterTextView: TextView = itemView.findViewById(R.id.letter_text)
         private val cardView: CardView = itemView.findViewById(R.id.letter_card_view)
 
+        private val colors = listOf(
+            "#8BC34A", "#4CAF50", "#009688", "#00BCD4",
+            "#03A9F4", "#2196F3", "#3F51B5", "#673AB7",
+            "#9C27B0", "#E91E63", "#F44336", "#FF5722",
+            "#FF9800", "#FFC107", "#FFEB3B", "#CDDC39"
+        )
+
         fun bind(letter: Letter, isCompleted: Boolean, clickListener: (Letter) -> Unit) {
             letterTextView.text = letter.char
 
@@ -53,11 +60,13 @@ class LetterAdapter(private val clickListener: (Letter) -> Unit) :
                     .start()
             }
 
-            if (isCompleted) {
-                cardView.setCardBackgroundColor(Color.parseColor("#C8E6C9"))
+            val colorIndex = (letter.id - 1) % colors.size
+            val backgroundColor = if (isCompleted) {
+                "#C8E6C9" // Light green for completed
             } else {
-                cardView.setCardBackgroundColor(Color.WHITE)
+                colors[colorIndex]
             }
+            cardView.setCardBackgroundColor(Color.parseColor(backgroundColor))
         }
     }
 

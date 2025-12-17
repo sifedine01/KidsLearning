@@ -141,6 +141,10 @@ class TracingCanvasView @JvmOverloads constructor(
         invalidate()
     }
 
+    fun setLetter(letter: com.yourcompany.kidslearning.data.model.Letter) {
+        setLetterToTrace(letter.tracingPoints)
+    }
+
     fun clearCanvas() {
         drawPath.reset()
         drawnPaths.clear()

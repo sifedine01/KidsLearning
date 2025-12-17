@@ -4,8 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.yourcompany.kidslearning.R
@@ -21,13 +21,20 @@ class HomeFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Initialize ViewModel later in onViewCreated to avoid context issues
+    }
 
-        val database = AppDatabase.getDatabase(requireContext())
-        val progressDao = database.progressDao()
-        val jsonDataSource = JsonDataSource(requireContext())
+    private fun initializeViewModel() {
+        try {
+            val database = AppDatabase.getDatabase(requireContext())
+            val progressDao = database.progressDao()
+            val jsonDataSource = JsonDataSource(requireContext())
 
-        val factory = LearningViewModelFactory(jsonDataSource, progressDao)
-        viewModel = ViewModelProvider(this, factory)[LearningViewModel::class.java]
+            val factory = LearningViewModelFactory(jsonDataSource, progressDao)
+            viewModel = ViewModelProvider(this, factory)[LearningViewModel::class.java]
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     override fun onCreateView(
@@ -40,8 +47,19 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        setupProgressObservers(view)
+        // Always setup navigation first
         setupNavigation(view)
+        
+        // Try to initialize ViewModel and progress observers
+        try {
+            initializeViewModel()
+            if (::viewModel.isInitialized) {
+                setupProgressObservers(view)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            // App will still work without progress tracking
+        }
     }
 
     private fun setupProgressObservers(view: View) {
@@ -76,22 +94,22 @@ class HomeFragment : Fragment() {
             }
         }
 
-        view.findViewById<LinearLayout>(R.id.card_arabic_letters)?.setOnClickListener {
+        view.findViewById<CardView>(R.id.card_arabic_letters)?.setOnClickListener {
             navigate("arabic", ContentType.LETTER)
         }
-        view.findViewById<LinearLayout>(R.id.card_arabic_words)?.setOnClickListener {
+        view.findViewById<CardView>(R.id.card_arabic_words)?.setOnClickListener {
             navigate("arabic", ContentType.WORD)
         }
-        view.findViewById<LinearLayout>(R.id.card_french_letters)?.setOnClickListener {
+        view.findViewById<CardView>(R.id.card_french_letters)?.setOnClickListener {
             navigate("french", ContentType.LETTER)
         }
-        view.findViewById<LinearLayout>(R.id.card_french_words)?.setOnClickListener {
+        view.findViewById<CardView>(R.id.card_french_words)?.setOnClickListener {
             navigate("french", ContentType.WORD)
         }
     }
 
     private fun navigateToTracingGame(language: String) {
-        val fragment = TracingGameFragment().apply {
+        val fragment = AlphabetGridFragment().apply {
             arguments = Bundle().apply {
                 putString("LANGUAGE_KEY", language)
             }
@@ -103,7 +121,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun navigateToSpellingGame(language: String) {
-        val fragment = SpellingFragment().apply {
+        val fragment = WordBuildingFragment().apply {
             arguments = Bundle().apply {
                 putString("LANGUAGE_KEY", language)
             }
@@ -113,4 +131,6 @@ class HomeFragment : Fragment() {
             .addToBackStack(null)
             .commit()
     }
+
+
 }

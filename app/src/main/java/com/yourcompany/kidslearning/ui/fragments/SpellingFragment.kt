@@ -32,6 +32,7 @@ import kotlinx.coroutines.delay
 class SpellingFragment : Fragment() {
 
     private lateinit var viewModel: LearningViewModel
+    private lateinit var soundPlayer: SoundPlayer
     private lateinit var lettersContainer: FlexboxLayout
     private lateinit var wordInputDisplay: TextView
     private lateinit var btnNext: LinearLayout
@@ -64,6 +65,7 @@ class SpellingFragment : Fragment() {
 
         val factory = LearningViewModelFactory(jsonDataSource, progressDao)
         viewModel = ViewModelProvider(this, factory)[LearningViewModel::class.java]
+        soundPlayer = SoundPlayer(requireContext())
 
         viewModel.loadLetters(language).observe(this) { letters ->
             allLetters = letters
@@ -134,7 +136,7 @@ class SpellingFragment : Fragment() {
             clearInput()
             generateLetterButtons(correctWord)
 
-            context?.let { SoundPlayer.playSound(it, vocab.imageFileName) }
+            soundPlayer.playSound(vocab.imageFileName)
         } catch (e: Exception) {
             Toast.makeText(context, "Erreur de chargement du mot", Toast.LENGTH_SHORT).show()
         }
@@ -144,7 +146,7 @@ class SpellingFragment : Fragment() {
         try {
             if (currentWordIndex < currentVocabularyList.size) {
                 val vocab = currentVocabularyList[currentWordIndex]
-                context?.let { SoundPlayer.playSound(it, vocab.imageFileName) }
+                soundPlayer.playSound(vocab.imageFileName)
             }
         } catch (e: Exception) {
             // Silent fail for sound

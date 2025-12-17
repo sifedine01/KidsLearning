@@ -4,11 +4,11 @@ import android.content.Context
 import android.media.MediaPlayer
 import android.util.Log
 
-object SoundPlayer {
+class SoundPlayer(private val context: Context) {
     
     private var mediaPlayer: MediaPlayer? = null
 
-    fun playSound(context: Context, soundFileName: String) {
+    fun playSound(soundFileName: String) {
         try {
             // Release previous player if exists
             mediaPlayer?.release()

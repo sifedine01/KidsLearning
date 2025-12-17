@@ -29,6 +29,21 @@ class LearningRepository(
         return allLetters.filter { it.language == language }
     }
 
+    fun getLetterById(letterId: Int): Letter? {
+        return allLetters.find { it.id == letterId }
+    }
+
+    fun getAllVocabulary(): List<com.yourcompany.kidslearning.data.model.Vocabulary> {
+        return allLetters.flatMap { letter ->
+            letter.associatedWords.mapIndexed { index, vocab ->
+                vocab.copy(
+                    id = letter.id * 100 + index,
+                    language = letter.language
+                )
+            }
+        }
+    }
+
     fun getAllProgress(): LiveData<List<ProgressEntity>> {
         return progressDao.getAllProgress()
     }
