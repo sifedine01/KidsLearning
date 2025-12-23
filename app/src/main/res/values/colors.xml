@@ -43,4 +43,10 @@
     <!-- Premium Text -->
     <color name="text_white">#FFFFFF</color>
     <color name="text_gradient">#667eea</color>
+    
+    <!-- Accent Colors -->
+    <color name="accent_green">#4CAF50</color>
+    <color name="accent_orange">#FF9800</color>
+    <color name="accent_purple">#9C27B0</color>
+    <color name="accent_blue">#2196F3</color>
 </resources>

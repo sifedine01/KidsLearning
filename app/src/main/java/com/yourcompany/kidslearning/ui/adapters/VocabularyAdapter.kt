@@ -16,7 +16,7 @@ class VocabularyAdapter(private val clickListener: (String, String) -> Unit) :
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VocabularyViewHolder {
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_vocabulary, parent, false)
+            .inflate(R.layout.item_letter, parent, false)
         return VocabularyViewHolder(view)
     }
 
@@ -26,22 +26,11 @@ class VocabularyAdapter(private val clickListener: (String, String) -> Unit) :
     }
 
     class VocabularyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val wordTextView: TextView = itemView.findViewById(R.id.word_text_view)
-        private val imageView: ImageView = itemView.findViewById(R.id.word_image_view)
+        private val wordTextView: TextView = itemView.findViewById(R.id.letter_text)
+        private val imageView: ImageView? = null // No image in item_letter layout
 
         fun bind(vocab: Vocabulary, clickListener: (String, String) -> Unit) {
             wordTextView.text = vocab.word
-
-            val context = itemView.context
-            val imageResId = context.resources.getIdentifier(
-                vocab.imageFileName, "drawable", context.packageName
-            )
-
-            if (imageResId != 0) {
-                imageView.setImageResource(imageResId)
-            } else {
-                imageView.setImageResource(R.drawable.ic_launcher_background)
-            }
 
             itemView.setOnClickListener {
                 clickListener(vocab.word, vocab.imageFileName)

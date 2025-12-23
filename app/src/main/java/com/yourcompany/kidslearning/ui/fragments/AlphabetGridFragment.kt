@@ -6,32 +6,35 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.yourcompany.kidslearning.R
-import com.yourcompany.kidslearning.data.database.AppDatabase
-import com.yourcompany.kidslearning.data.json.JsonDataSource
+import com.yourcompany.kidslearning.data.DataSource
+import com.yourcompany.kidslearning.data.model.Language
 import com.yourcompany.kidslearning.ui.adapters.LetterAdapter
-import com.yourcompany.kidslearning.viewmodel.LearningViewModel
-import com.yourcompany.kidslearning.viewmodel.LearningViewModelFactory
+import com.yourcompany.kidslearning.utils.SoundPlayer
 
 class AlphabetGridFragment : Fragment() {
 
-    private lateinit var viewModel: LearningViewModel
     private lateinit var letterAdapter: LetterAdapter
-    private var language: String = "french"
+    private lateinit var language: Language
+    private lateinit var soundPlayer: SoundPlayer
+
+    companion object {
+        fun newInstance(language: Language): AlphabetGridFragment {
+            return AlphabetGridFragment().apply {
+                arguments = Bundle().apply {
+                    putString("LANGUAGE", language.name)
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        language = arguments?.getString("LANGUAGE_KEY") ?: "french"
-
-        val database = AppDatabase.getDatabase(requireContext())
-        val progressDao = database.progressDao()
-        val jsonDataSource = JsonDataSource(requireContext())
-
-        val factory = LearningViewModelFactory(jsonDataSource, progressDao)
-        viewModel = ViewModelProvider(this, factory)[LearningViewModel::class.java]
+        val languageStr = arguments?.getString("LANGUAGE") ?: "FRENCH"
+        language = Language.valueOf(languageStr)
+        soundPlayer = SoundPlayer(requireContext())
     }
 
     override fun onCreateView(
@@ -43,7 +46,7 @@ class AlphabetGridFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        
         setupBackButton(view)
         setupRecyclerView(view)
         loadLetters()
@@ -51,6 +54,7 @@ class AlphabetGridFragment : Fragment() {
 
     private fun setupBackButton(view: View) {
         view.findViewById<ImageView>(R.id.btn_back)?.setOnClickListener {
+            soundPlayer.playSound("click")
             parentFragmentManager.popBackStack()
         }
     }
@@ -58,6 +62,7 @@ class AlphabetGridFragment : Fragment() {
     private fun setupRecyclerView(view: View) {
         val recyclerView = view.findViewById<RecyclerView>(R.id.alphabet_grid)
         letterAdapter = LetterAdapter { letter ->
+            soundPlayer.playSound("click")
             navigateToTracing(letter.id)
         }
         
@@ -68,21 +73,23 @@ class AlphabetGridFragment : Fragment() {
     }
 
     private fun loadLetters() {
-        viewModel.getLettersByLanguage(language).observe(viewLifecycleOwner) { letters ->
-            letterAdapter.submitList(letters)
+        val letters = when (language) {
+            Language.FRENCH -> DataSource.getFrenchLetters()
+            Language.ARABIC -> DataSource.getArabicLetters()
         }
+        letterAdapter.submitList(letters)
     }
 
     private fun navigateToTracing(letterId: Int) {
-        val fragment = TracingWithDrawerFragment().apply {
-            arguments = Bundle().apply {
-                putString("LANGUAGE_KEY", language)
-                putInt("LETTER_ID", letterId)
-            }
-        }
+        val fragment = TracingWithDrawerFragment.newInstance(language, letterId)
         parentFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)
             .addToBackStack(null)
             .commit()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        soundPlayer.release()
     }
 }

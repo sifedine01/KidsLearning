@@ -37,12 +37,13 @@ class LetterAdapter(private val clickListener: (Letter) -> Unit) :
     class LetterViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val letterTextView: TextView = itemView.findViewById(R.id.letter_text)
         private val cardView: CardView = itemView.findViewById(R.id.letter_card_view)
+        private val backgroundLayout: android.widget.LinearLayout = itemView.findViewById(R.id.letter_background)
 
         private val colors = listOf(
-            "#8BC34A", "#4CAF50", "#009688", "#00BCD4",
-            "#03A9F4", "#2196F3", "#3F51B5", "#673AB7",
-            "#9C27B0", "#E91E63", "#F44336", "#FF5722",
-            "#FF9800", "#FFC107", "#FFEB3B", "#CDDC39"
+            "#8B9D7F", "#6BBAB1", "#F4B565", "#C78383", 
+            "#9C7BB5", "#7BB59C", "#B57B7B", "#7B9CB5",
+            "#B5A07B", "#7BB5A0", "#A07BB5", "#B57BA0",
+            "#85B57B", "#7B85B5", "#B5857B", "#7BB585"
         )
 
         fun bind(letter: Letter, isCompleted: Boolean, clickListener: (Letter) -> Unit) {
@@ -66,7 +67,7 @@ class LetterAdapter(private val clickListener: (Letter) -> Unit) :
             } else {
                 colors[colorIndex]
             }
-            cardView.setCardBackgroundColor(Color.parseColor(backgroundColor))
+            backgroundLayout.setBackgroundColor(Color.parseColor(backgroundColor))
         }
     }
 

@@ -32,7 +32,7 @@
             android:id="@+id/btn_grid"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:src="@drawable/ic_grid_button"
+            android:src="@drawable/grid"
             android:background="@drawable/rounded_button_bg"
             android:padding="12dp"
             android:layout_margin="16dp"

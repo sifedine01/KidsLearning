@@ -44,6 +44,7 @@ class TracingCanvasView @JvmOverloads constructor(
     private var totalTargetPathLength = 0f
     private val TOUCH_TOLERANCE = 80f
     private val drawnPaths = mutableListOf<Path>()
+    private val undoPaths = mutableListOf<Path>()
 
     private var pathPoints: List<FloatArray> = emptyList()
     private val PATH_STEPS = 50
@@ -84,8 +85,11 @@ class TracingCanvasView @JvmOverloads constructor(
             }
             MotionEvent.ACTION_UP -> {
                 // Save current path and start new one
-                drawnPaths.add(Path(drawPath))
-                drawPath.reset()
+                if (!drawPath.isEmpty) {
+                    drawnPaths.add(Path(drawPath))
+                    undoPaths.clear() // Clear redo stack when new stroke is added
+                    drawPath.reset()
+                }
                 
                 // Check if enough drawing is done
                 if (checkCompletion()) {
@@ -148,10 +152,35 @@ class TracingCanvasView @JvmOverloads constructor(
     fun clearCanvas() {
         drawPath.reset()
         drawnPaths.clear()
+        undoPaths.clear()
         totalDrawnPoints = 0
         totalTargetPathLength = 0f
         userPaint.color = COLOR_DRAWING_VALID
         invalidate()
+    }
+    
+    fun clear() {
+        clearCanvas()
+    }
+    
+    fun undo() {
+        if (drawnPaths.isNotEmpty()) {
+            val lastPath = drawnPaths.removeLastOrNull()
+            lastPath?.let {
+                undoPaths.add(it)
+                invalidate()
+            }
+        }
+    }
+    
+    fun redo() {
+        if (undoPaths.isNotEmpty()) {
+            val pathToRestore = undoPaths.removeLastOrNull()
+            pathToRestore?.let {
+                drawnPaths.add(it)
+                invalidate()
+            }
+        }
     }
 
     // --- Validation Logic Implementation ---

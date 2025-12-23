@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">KidsLearning</string>
+    
+    <!-- Dashboard -->
+    <string name="dashboard_title">🌟 Kids Learning 🌟</string>
+    <string name="french_alphabet">A to Z\nAlphabetic</string>
+    <string name="french_words">Build a\nWord</string>
+    <string name="arabic_alphabet">أ إلى ي\nأبجديات</string>
+    <string name="arabic_words">ركب\nالكلمة</string>
+    
+    <!-- Navigation -->
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="sound">Sound</string>
+    <string name="choose_letter">Choose Letter</string>
+    
+    <!-- Tracing -->
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="clear">Clear</string>
+    
+    <!-- Word Building -->
+    <string name="make_word">Make a Word!</string>
+    <string name="word_complete">Word Complete!</string>
 </resources>

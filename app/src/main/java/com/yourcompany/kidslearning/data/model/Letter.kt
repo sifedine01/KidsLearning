@@ -7,8 +7,12 @@ import kotlinx.parcelize.Parcelize
 data class Letter(
     val id: Int,
     val char: String,
-    val language: String,
+    val language: Language,
     val soundFileName: String,
-    val tracingPoints: List<List<Float>>,
-    val associatedWords: List<Vocabulary>
+    val tracingPoints: List<List<Float>> = emptyList(),
+    val associatedWords: List<Vocabulary> = emptyList()
 ) : Parcelable
+
+enum class Language {
+    FRENCH, ARABIC
+}

@@ -2,7 +2,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     id("kotlin-parcelize")
-    kotlin("kapt")
 }
 
 android {
@@ -63,11 +62,7 @@ dependencies {
     // JSON Parsing (Gson) - Required for offline data
     implementation("com.google.code.gson:gson:2.10.1")
 
-    // Room (Database for saving progress) - Required by specifications
-    val room_version = "2.6.1"
-    implementation("androidx.room:room-runtime:$room_version")
-    kapt("androidx.room:room-compiler:$room_version")
-    implementation("androidx.room:room-ktx:$room_version")
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

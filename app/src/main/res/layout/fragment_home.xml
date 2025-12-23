@@ -76,7 +76,7 @@
                         android:layout_height="110dp"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:src="@drawable/elephant"
+                        android:src="@drawable/ic_elaphant"
                         android:scaleType="fitCenter" />
 
                     <LinearLayout

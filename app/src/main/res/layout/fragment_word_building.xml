@@ -55,14 +55,22 @@
             android:padding="2dp"
             android:gravity="center">
 
-            <ImageView
-                android:id="@+id/word_image"
+            <androidx.cardview.widget.CardView
                 android:layout_width="150dp"
                 android:layout_height="150dp"
-                android:src="@drawable/ic_lion"
-                android:scaleType="fitCenter"
                 android:layout_marginBottom="6dp"
-                tools:src="@drawable/ic_lion" />
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp">
+
+                <ImageView
+                    android:id="@+id/word_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_lion"
+                    android:scaleType="centerCrop"
+                    tools:src="@drawable/ic_lion" />
+
+            </androidx.cardview.widget.CardView>
 
             <TextView
                 android:id="@+id/word_name"
@@ -88,147 +96,31 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Word Slots (Letter Placeholders) -->
+    <!-- Dynamic Word Slots Container -->
     <LinearLayout
         android:id="@+id/word_slots_container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginTop="54dp"
+        android:layout_marginTop="34dp"
         app:layout_constraintTop_toBottomOf="@id/word_card"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent" />
 
-        <TextView
-            android:layout_width="60dp"
-            android:layout_height="4dp"
-            android:background="#FFFFFF"
-            android:layout_margin="8dp" />
-
-        <TextView
-            android:layout_width="60dp"
-            android:layout_height="4dp"
-            android:background="#FFFFFF"
-            android:layout_margin="8dp" />
-
-        <TextView
-            android:layout_width="60dp"
-            android:layout_height="4dp"
-            android:background="#FFFFFF"
-            android:layout_margin="8dp" />
-
-        <TextView
-            android:layout_width="60dp"
-            android:layout_height="4dp"
-            android:background="#FFFFFF"
-            android:layout_margin="8dp" />
-    </LinearLayout>
-
-    <!-- Letter Buttons -->
-    <LinearLayout
+    <!-- Dynamic Letter Buttons Container -->
+    <com.google.android.flexbox.FlexboxLayout
         android:id="@+id/letters_container"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
         android:layout_marginTop="32dp"
+        android:layout_marginHorizontal="16dp"
+        app:flexWrap="wrap"
+        app:justifyContent="center"
+        app:alignItems="center"
         app:layout_constraintTop_toBottomOf="@id/slots_background"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:layout_margin="8dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="#8B9D7F"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="L"
-                    android:textSize="36sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:layout_margin="8dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="#8B9D7F"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="O"
-                    android:textSize="36sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:layout_margin="8dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="#8B9D7F"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="N"
-                    android:textSize="36sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:layout_margin="8dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="#8B9D7F"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="I"
-                    android:textSize="36sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-    </LinearLayout>
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Bottom Buttons -->
     <LinearLayout

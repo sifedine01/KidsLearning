@@ -5,46 +5,66 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
+import androidx.cardview.widget.CardView
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.yourcompany.kidslearning.R
-import com.yourcompany.kidslearning.data.database.AppDatabase
-import com.yourcompany.kidslearning.data.database.ContentType
-import com.yourcompany.kidslearning.data.json.JsonDataSource
+import com.yourcompany.kidslearning.data.DataSource
+import com.yourcompany.kidslearning.data.model.Language
 import com.yourcompany.kidslearning.data.model.Letter
 import com.yourcompany.kidslearning.ui.adapters.LetterAdapter
 import com.yourcompany.kidslearning.ui.customviews.TracingCanvasView
 import com.yourcompany.kidslearning.utils.SoundPlayer
-import com.yourcompany.kidslearning.viewmodel.LearningViewModel
-import com.yourcompany.kidslearning.viewmodel.LearningViewModelFactory
+import com.yourcompany.kidslearning.utils.ProgressManager
 
 class TracingWithDrawerFragment : Fragment() {
 
-    private lateinit var viewModel: LearningViewModel
     private lateinit var soundPlayer: SoundPlayer
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var tracingCanvas: TracingCanvasView
     private lateinit var letterAdapter: LetterAdapter
-    
-    private var language: String = "french"
+    private lateinit var language: Language
     private var currentLetterId: Int = 1
     private var currentLetter: Letter? = null
+    private lateinit var allLetters: List<Letter>
+    
+    companion object {
+        fun newInstance(language: Language, letterId: Int): TracingWithDrawerFragment {
+            return TracingWithDrawerFragment().apply {
+                arguments = Bundle().apply {
+                    putString("LANGUAGE", language.name)
+                    putInt("LETTER_ID", letterId)
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        language = arguments?.getString("LANGUAGE_KEY") ?: "french"
+        val languageStr = arguments?.getString("LANGUAGE") ?: "FRENCH"
+        language = Language.valueOf(languageStr)
         currentLetterId = arguments?.getInt("LETTER_ID") ?: 1
-
-        val database = AppDatabase.getDatabase(requireContext())
-        val progressDao = database.progressDao()
-        val jsonDataSource = JsonDataSource(requireContext())
-
-        val factory = LearningViewModelFactory(jsonDataSource, progressDao)
-        viewModel = ViewModelProvider(this, factory)[LearningViewModel::class.java]
+        
+        allLetters = when (language) {
+            Language.FRENCH -> DataSource.getFrenchLetters()
+            Language.ARABIC -> DataSource.getArabicLetters()
+        }
+        
+        // Load saved progress if no specific letter was requested
+        if (currentLetterId == 1) {
+            val savedIndex = ProgressManager.getCurrentIndex(
+                requireContext(),
+                ProgressManager.getTracingKey(language.name.lowercase())
+            )
+            if (savedIndex < allLetters.size) {
+                currentLetterId = allLetters[savedIndex].id
+            }
+        }
+        
         soundPlayer = SoundPlayer(requireContext())
     }
 
@@ -68,28 +88,33 @@ class TracingWithDrawerFragment : Fragment() {
 
     private fun setupButtons(view: View) {
         view.findViewById<ImageView>(R.id.btn_back)?.setOnClickListener {
+            soundPlayer.playSound("click")
             parentFragmentManager.popBackStack()
         }
 
         view.findViewById<ImageView>(R.id.btn_grid)?.setOnClickListener {
+            soundPlayer.playSound("click")
             drawerLayout.openDrawer(GravityCompat.START)
         }
 
         view.findViewById<ImageView>(R.id.btn_sound)?.setOnClickListener {
             currentLetter?.let { letter ->
-                soundPlayer.playSound(letter.soundFileName)
+                soundPlayer.playSound(letter.soundFileName.substringBefore("."))
             }
         }
 
-        view.findViewById<androidx.cardview.widget.CardView>(R.id.btn_previous)?.setOnClickListener {
-            navigateToPreviousLetter()
+        view.findViewById<CardView>(R.id.btn_previous)?.setOnClickListener {
+            soundPlayer.playSound("click")
+            tracingCanvas.undo()
         }
 
-        view.findViewById<androidx.cardview.widget.CardView>(R.id.btn_redraw)?.setOnClickListener {
-            tracingCanvas.clearCanvas()
+        view.findViewById<CardView>(R.id.btn_redraw)?.setOnClickListener {
+            soundPlayer.playSound("click")
+            tracingCanvas.clear()
         }
 
-        view.findViewById<androidx.cardview.widget.CardView>(R.id.btn_next)?.setOnClickListener {
+        view.findViewById<CardView>(R.id.btn_next)?.setOnClickListener {
+            soundPlayer.playSound("click")
             navigateToNextLetter()
         }
     }
@@ -97,6 +122,7 @@ class TracingWithDrawerFragment : Fragment() {
     private fun setupDrawer(view: View) {
         val drawerRecyclerView = view.findViewById<RecyclerView>(R.id.drawer_alphabet_grid)
         letterAdapter = LetterAdapter { letter ->
+            soundPlayer.playSound("click")
             drawerLayout.closeDrawer(GravityCompat.START)
             currentLetterId = letter.id
             loadLetter()
@@ -106,39 +132,42 @@ class TracingWithDrawerFragment : Fragment() {
             layoutManager = GridLayoutManager(context, 2)
             adapter = letterAdapter
         }
-
-        viewModel.getLettersByLanguage(language).observe(viewLifecycleOwner) { letters ->
-            letterAdapter.submitList(letters)
-        }
+        
+        letterAdapter.submitList(allLetters)
     }
 
     private fun loadLetter() {
-        viewModel.getLetterById(currentLetterId).observe(viewLifecycleOwner) { letter ->
-            letter?.let {
-                currentLetter = it
-                tracingCanvas.setLetter(it)
-            }
-        }
-    }
-
-    private fun navigateToPreviousLetter() {
-        viewModel.getLettersByLanguage(language).observe(viewLifecycleOwner) { letters ->
-            val currentIndex = letters.indexOfFirst { it.id == currentLetterId }
-            if (currentIndex > 0) {
-                currentLetterId = letters[currentIndex - 1].id
-                loadLetter()
-            }
+        currentLetter = allLetters.find { it.id == currentLetterId }
+        currentLetter?.let { letter ->
+            view?.findViewById<TextView>(R.id.letter_display)?.text = letter.char
+            view?.findViewById<TextView>(R.id.text_letter_to_trace)?.text = letter.char
+            
+            tracingCanvas.clear()
         }
     }
 
     private fun navigateToNextLetter() {
-        viewModel.getLettersByLanguage(language).observe(viewLifecycleOwner) { letters ->
-            val currentIndex = letters.indexOfFirst { it.id == currentLetterId }
-            if (currentIndex < letters.size - 1) {
-                viewModel.markLetterCompleted(currentLetterId, language, ContentType.LETTER)
-                currentLetterId = letters[currentIndex + 1].id
-                loadLetter()
-            }
+        val currentIndex = allLetters.indexOfFirst { it.id == currentLetterId }
+        if (currentIndex < allLetters.size - 1) {
+            val nextIndex = currentIndex + 1
+            currentLetterId = allLetters[nextIndex].id
+            
+            // Save progress (increment by 1 to show completion of current letter)
+            ProgressManager.saveCurrentIndex(
+                requireContext(),
+                ProgressManager.getTracingKey(language.name.lowercase()),
+                nextIndex + 1
+            )
+            
+            loadLetter()
+        } else {
+            // All letters completed, save full progress and go back to home
+            ProgressManager.saveCurrentIndex(
+                requireContext(),
+                ProgressManager.getTracingKey(language.name.lowercase()),
+                allLetters.size
+            )
+            parentFragmentManager.popBackStack()
         }
     }
 

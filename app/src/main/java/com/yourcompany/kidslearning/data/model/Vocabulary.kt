@@ -8,5 +8,7 @@ data class Vocabulary(
     val id: Int = 0,
     val word: String,
     val imageFileName: String,
-    val language: String = "french"
+    val soundFileName: String,
+    val language: Language,
+    val letterId: Int
 ) : Parcelable

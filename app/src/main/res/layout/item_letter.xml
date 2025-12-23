@@ -12,15 +12,13 @@
         android:layout_height="120dp"
         app:cardCornerRadius="20dp"
         app:cardElevation="4dp"
-        android:clickable="true"
-        android:focusable="true"
         xmlns:app="http://schemas.android.com/apk/res-auto">
 
         <LinearLayout
+            android:id="@+id/letter_background"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center"
-            android:background="#6BBAB1">
+            android:gravity="center">
 
             <TextView
                 android:id="@+id/letter_text"
